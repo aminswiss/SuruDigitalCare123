@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Suru Digital Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f5f46;--bg2:#0b4938;--accent:#ffd85a;--card:#ffe78a;--text:#eaf6f0;--dark:#072e24}
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);-webkit-font-smoothing:antialiased}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 56px}
+.logo svg{width:64px;height:64px}
+.container{max-width:1280px;margin:0 auto;padding:56px 20px;display:flex;gap:36px}
+.left{flex:1;min-width:520px}
+.left h1{font-size:84px;margin:0 0 18px;font-weight:900}
+.lead{font-size:18px;color:#dff3ec;line-height:1.6;margin-bottom:22px;max-width:720px}
+.calls{display:flex;gap:12px;margin-top:8px}
+.right{width:440px;flex:0 0 440px}
+.contact-card{background:var(--card);padding:24px;border-radius:18px;box-shadow:0 28px 50px rgba(0,0,0,0.45);color:var(--dark)}
+.field input,.field textarea,.field select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:15px;background:#fff}
+.field textarea{min-height:130px}
+#submitBtn{width:100%;padding:12px;border-radius:10px;border:0;background:var(--bg1);color:var(--accent);font-weight:800}
+.site-footer{padding:28px 40px;text-align:center;color:#cfeee3;margin-top:48px}
+@media(max-width:1000px){.container{flex-direction:column;padding:28px 18px}.left h1{font-size:40px}.right{width:100%}}
+</style></head><body>
+<header class="topbar"><div class="logo"><a href="index.html" aria-label="home"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#f2bf4a"/></linearGradient></defs><polygon points="100,12 12,172 188,172" fill="url(#g1)" stroke="#0b3b2e" stroke-width="4"/><polygon points="100,12 100,172 188,172" fill="#f5c46b" opacity="0.8"/></svg></a></div></header>
+<main class="container"><section class="left"><h1>DIGITAL SUPPORT &amp; ASSISTANCE SERVICES</h1><p class="lead">We provide remote digital assistance, online consulting &amp; guidance, technical help, account support, and troubleshooting services. All services are delivered online instantly. Please use the Get Estimate Now form to contact us.</p><div class="calls"><a class="btn paypal" href="https://www.paypal.me/SuruSilver" target="_blank" rel="noopener">Pay with PayPal</a><a class="btn email" href="mailto:SuruDigitalCare@gmail.com">Email Us</a><a class="btn whatsapp" href="https://wa.me/918866362533" target="_blank" rel="noopener">WhatsApp Us</a></div></section>
+<aside class="right"><section class="contact-card contact-page-inner"><h2>CONTACT DETAILS</h2><p><strong>Address:</strong> B 402 Lovely Park Apt, Ghod Dod Road, Surat, Gujarat, India 395001</p><p><strong>WhatsApp:</strong> <a href="https://wa.me/918866362533">+91 88666 362533</a></p><p><strong>Email:</strong> <a href="mailto:SuruDigitalCare@gmail.com">SuruDigitalCare@gmail.com</a></p><p><strong>Website:</strong> <a href="https://www.SuruDigitalCare.com">www.SuruDigitalCare.com</a></p><label class="field"><input name="email" type="email" placeholder="Email" required/></label><label class="field"><input name="phone" placeholder="Phone (optional)"/></label><label class="field"><select name="service" required><option value="">Service needed</option><option>Remote Technical Support</option><option>Technical Troubleshooting</option><option>Account Support Guidance</option><option>Online Digital Consulting</option><option>Website Support</option><option>Device Setup Guidance</option><option>Data &amp; File Management</option><option>General Digital Assistance</option></select></label><label class="field"><textarea name="message" placeholder="Explain your problem / service needed" required></textarea></label><button type="submit" id="submitBtn">SUBMIT REQUEST</button><div id="status" class="status" role="status" aria-live="polite"></div></section></aside></main>
+<div class="site-footer"><p>&copy; 2025 Suru Digital Care — All rights reserved.</p></div>
+<script>
+async function safeParseJSON(resp){ const text = await resp.text(); try{ return {ok:resp.ok, json:JSON.parse(text)} }catch(e){ return {ok:resp.ok, text:text} } }
+document.addEventListener('DOMContentLoaded', function(){ const form=document.getElementById('estimateForm'), status=document.getElementById('status'), submitBtn=document.getElementById('submitBtn');
+  form.addEventListener('submit', async function(e){ e.preventDefault(); submitBtn.disabled=true; status.textContent='Sending...'; const data=new FormData(form);
+    const urlEncoded = new URLSearchParams(); for(const pair of data.entries()) urlEncoded.append(pair[0], pair[1]);
+    try{ const r = await fetch('/api/sendgrid_send', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: urlEncoded.toString() }); const parsed = await safeParseJSON(r);
+      if(parsed.json && parsed.json.success){ status.textContent='Request sent — we will contact you soon.'; form.reset(); submitBtn.disabled=false; return; }
+      const msg = parsed.json ? parsed.json.error : parsed.text; status.textContent = 'Final error: ' + (msg || 'Unknown error');
+    } catch(err){ status.textContent = 'Final error: ' + err.message; } finally { submitBtn.disabled=false; } }); });
+</script></body></html>
